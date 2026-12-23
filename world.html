@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10101c">
+  <title>WORLD — MY GAME ZONE ULTIMATE</title>
+  <link rel="stylesheet" href="Style.css">
+  <style>
+    body {
+      margin: 0;
+      background: #10101c;
+      color: #f5f2ff;
+      font-family: Arial, sans-serif;
+    }
+
+    .world {
+      width: min(900px, 90%);
+      margin: 35px auto;
+    }
+
+    .back {
+      color: #b9a6ff;
+      text-decoration: none;
+    }
+
+    .world-hero {
+      margin-top: 30px;
+      padding: 35px 20px;
+      text-align: center;
+      border: 1px solid #51417c;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #29204b, #15152c);
+    }
+
+    .world-hero h1 {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .world-hero p {
+      color: #c9c1e6;
+      line-height: 1.6;
+    }
+
+    .location {
+      margin-top: 25px;
+      padding: 22px;
+      border: 1px solid #38334f;
+      border-radius: 16px;
+      background: #1b1a2c;
+    }
+
+    .location h2 {
+      margin-top: 0;
+    }
+
+    .niko {
+      margin-top: 25px;
+      padding: 25px;
+      text-align: center;
+      border: 1px solid #7960b7;
+      border-radius: 18px;
+      background: #25203b;
+    }
+
+    .niko-avatar {
+      font-size: 65px;
+    }
+
+    .niko button {
+      padding: 13px 22px;
+      margin-top: 12px;
+      border: 0;
+      border-radius: 10px;
+      background: #9575e8;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #niko-message {
+      min-height: 24px;
+      color: #d7caff;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="world">
+
+    <a class="back" href="index.html">← Вернуться на главную</a>
+
+    <section class="world-hero">
+      <div>✦ MY GAME ZONE UNIVERSE ✦</div>
+      <h1>🌌 ИГРОВОЙ МИР</h1>
+      <p>
+        Добро пожаловать в новую вселенную!
+        Здесь начинаются твои приключения.
+      </p>
+    </section>
+
+    <section class="location">
+      <h2>🏡 Первая локация</h2>
+      <p>Ты находишься в начальной зоне игрового мира.</p>
+      <p>Впереди тебя ждут новые места, загадки и секреты.</p>
+    </section>
+
+    <section class="niko">
+      <div class="niko-avatar">🐱</div>
+      <h2>Niko</h2>
+      <p>Твой главный персонаж и спутник.</p>
+      <p id="niko-message">Привет! Мы начинаем наше приключение!</p>
+      <button onclick="talkToNiko()">Поговорить с Niko</button>
+    </section>
+
+    <section class="location">
+      <h2>🗺️ Что будет дальше?</h2>
+      <p>🎮 Новые игровые локации</p>
+      <p>🔍 Секретные места</p>
+      <p>⭐ Предметы и достижения</p>
+      <p>💬 Диалоги с Niko</p>
+    </section>
+
+  </main>
+
+  <script>
+    const nikoLines = [
+      "Интересно, что находится за горизонтом?",
+      "Давай исследуем этот мир!",
+      "Я рад, что мы отправились в путешествие.",
+      "Кажется, здесь спрятан какой-то секрет...",
+      "Не забудь заглянуть в мини-игры!"
+    ];
+
+    function talkToNiko() {
+      const index = Math.floor(Math.random() * nikoLines.length);
+      document.getElementById("niko-message").textContent =
+        nikoLines[index];
+    }
+  </script>
+
+</body>
+</html>
