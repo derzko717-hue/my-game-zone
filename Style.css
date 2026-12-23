@@ -1,15 +1,37 @@
-```css
+
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
+  padding: 0;
   background: #101020;
   color: #f4f0ff;
   font-family: Arial, sans-serif;
   text-align: center;
+  overflow-x: hidden;
 }
+
+a {
+  color: #c4b5fd;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #ffffff;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Верхняя панель */
 
 .topbar {
   padding: 18px 5%;
@@ -38,10 +60,17 @@ body {
   font-size: 11px;
 }
 
+/* Главный экран */
+
 .hero {
   padding: 85px 20px 65px;
   background:
-    radial-gradient(ellipse at center, #333064 0%, #17172c 48%, #101020 80%);
+    radial-gradient(
+      ellipse at center,
+      #333064 0%,
+      #17172c 48%,
+      #101020 80%
+    );
 }
 
 .eyebrow {
@@ -68,6 +97,8 @@ h1 span {
   margin: 0 auto 30px;
 }
 
+/* Кнопки */
+
 .main-button,
 .small-button {
   display: inline-block;
@@ -78,12 +109,23 @@ h1 span {
   text-decoration: none;
   font-weight: bold;
   box-shadow: 0 5px 25px #8b5cf655;
+  transition: 0.2s;
 }
 
 .main-button:hover,
 .small-button:hover {
   background: #a78bfa;
+  color: white;
+  transform: translateY(-2px);
 }
+
+.small-button {
+  margin-top: 12px;
+  padding: 12px 18px;
+  font-size: 12px;
+}
+
+/* Окно Нико */
 
 .niko-section {
   padding: 45px 15px;
@@ -91,11 +133,13 @@ h1 span {
 
 .niko-window {
   max-width: 430px;
+  width: 100%;
   margin: auto;
   padding: 25px;
   border: 1px solid #4b4381;
   border-radius: 18px;
   background: #1c1b35;
+  box-shadow: 0 10px 35px #00000033;
 }
 
 .window-title {
@@ -121,11 +165,32 @@ h1 span {
   line-height: 1.6;
 }
 
-.small-button {
-  margin-top: 12px;
-  padding: 12px 18px;
-  font-size: 12px;
+.niko-intro {
+  padding: 35px 15px;
+  max-width: 700px;
+  margin: auto;
 }
+
+.niko-intro h2 {
+  color: #c4b5fd;
+}
+
+.niko-intro p {
+  color: #c4c0d8;
+  line-height: 1.7;
+}
+
+.niko-icon {
+  font-size: 65px;
+  margin: 15px auto;
+}
+
+.niko-status {
+  color: #72e6ba;
+  font-size: 14px;
+}
+
+/* Разделы мира */
 
 .worlds {
   padding: 45px 18px 65px;
@@ -144,8 +209,12 @@ h1 span {
   gap: 15px;
 }
 
-.world-card {
-  padding: 25px 12px;
+/* Карточки */
+
+.world-card,
+.menu-card {
+  display: block;
+  padding: 25px 15px;
   color: white;
   background: #1b1b32;
   border: 1px solid #383657;
@@ -154,24 +223,70 @@ h1 span {
   transition: 0.2s;
 }
 
-.world-card:hover {
+.world-card:hover,
+.menu-card:hover {
   transform: translateY(-4px);
   border-color: #a78bfa;
   background: #272344;
+  color: white;
 }
 
 .world-icon {
   font-size: 32px;
 }
 
-.world-card h3 {
-  font-size: 14px;
+.world-card h3,
+.menu-card h3 {
+  font-size: 17px;
+  color: #c4b5fd;
 }
 
-.world-card p {
-  font-size: 12px;
+.world-card p,
+.menu-card p {
+  font-size: 13px;
   color: #aaa5c5;
+  line-height: 1.5;
 }
+
+/* Страницы игр и дневника */
+
+main {
+  width: 100%;
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+section {
+  max-width: 100%;
+}
+
+input,
+textarea,
+select {
+  max-width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #4b4381;
+  background: #1c1b35;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 9px;
+  background: #8b5cf6;
+  color: white;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #a78bfa;
+}
+
+/* Нижняя часть */
 
 footer {
   padding: 25px 10px;
@@ -181,13 +296,31 @@ footer {
   letter-spacing: 1px;
 }
 
-@media (max-width: 420px) {
+/* Мобильная версия */
+
+@media (max-width: 600px) {
+  .topbar {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hero {
+    padding: 60px 15px 45px;
+  }
+
+  h1 {
+    font-size: 38px;
+  }
+
   .world-grid {
     grid-template-columns: 1fr;
   }
 
-  .hero {
-    padding-top: 60px;
+  .niko-window {
+    padding: 18px;
+  }
+
+  main {
+    padding: 12px;
   }
 }
-```
