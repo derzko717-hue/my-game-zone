@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мини-игры | MY GAME ZONE</title>
+<link rel="stylesheet" href="Style.css">
+<style>
+body {
+  background:#10101c;
+  color:#fff;
+  font-family:Arial,sans-serif;
+  padding:20px;
+}
+main {max-width:700px;margin:auto}
+a {color:#bda8ff;text-decoration:none}
+.card {
+  background:#201d34;
+  border:1px solid #554477;
+  border-radius:16px;
+  padding:20px;
+  margin:20px 0;
+}
+button,input {
+  padding:12px;
+  border:0;
+  border-radius:9px;
+  margin:5px;
+  font-size:16px;
+}
+button {background:#9474e8;color:white}
+input {width:100px}
+.result {color:#d7c5ff;min-height:25px}
+</style>
+</head>
+<body>
+<main>
+<a href="index.html">← Главная</a>
+<h1>🎮 Мини-игры</h1>
+<p>Добро пожаловать в игровой зал!</p>
+
+<section class="card">
+<h2>🔢 Угадай число</h2>
+<p>Я загадал число от 1 до 20.</p>
+<input id="guess" type="number" min="1" max="20" placeholder="Число">
+<button onclick="checkGuess()">Проверить</button>
+<p class="result" id="guessResult"></p>
+<button onclick="newNumber()">Новая игра</button>
+</section>
+
+<section class="card">
+<h2>🧠 Проверка памяти</h2>
+<p id="memoryText">Запомни число: нажми «Показать».</p>
+<button onclick="showMemory()">Показать</button>
+<input id="memoryInput" type="number" placeholder="Ответ">
+<button onclick="checkMemory()">Ответить</button>
+<p class="result" id="memoryResult"></p>
+</section>
+
+<section class="card">
+<h2>⚡ Проверка реакции</h2>
+<p id="reactionText">Нажми «Старт», затем дождись сигнала.</p>
+<button onclick="startReaction()">Старт</button>
+<button onclick="hitReaction()">НАЖМИ!</button>
+<p class="result" id="reactionResult"></p>
+</section>
+
+<p>⭐ Очки за игры: <strong id="score">0</strong></p>
+</main>
+
+<script>
+let secret = Math.floor(Math.random()*20)+1;
+let score = Number(localStorage.getItem("mgzScore") || 0);
+let memoryNumber = 0;
+let reactionStart = 0;
+let reactionReady = false;
+let reactionTimer;
+
+function updateScore(points) {
+  score += points;
+  localStorage.setItem("mgzScore",score);
+  document.getElementById("score").textContent=score;
+}
+document.getElementById("score").textContent=score;
+
+function newNumber() {
+  secret=Math.floor(Math.random()*20)+1;
+  document.getElementById("guessResult").textContent="Новое число загадано!";
+}
+function checkGuess() {
+  const value=Number(document.getElementById("guess").value);
+  const out=document.getElementById("guessResult");
+  if(!value || value<1 || value>20) {
+    out.textContent="Введи число от 1 до 20.";
+  } else if(value===secret) {
+    out.textContent="Правильно! +10 очков!";
+    updateScore(10);
+    newNumber();
+  } else {
+    out.textContent=value<secret?"Моё число больше!":"Моё число меньше!";
+  }
+}
+
+function showMemory() {
+  memoryNumber=Math.floor(Math.random()*90)+10;
+  document.getElementById("memoryText").textContent=
+    "Запомни: "+memoryNumber;
+  document.getElementById("memoryResult").textContent="";
+}
+function checkMemory() {
+  const answer=Number(document.getElementById("memoryInput").value);
+  const out=document.getElementById("memoryResult");
+  if(!memoryNumber) {
+    out.textContent="Сначала нажми «Показать».";
+  } else if(answer===memoryNumber) {
+    out.textContent="Отлично! +5 очков!";
+    updateScore(5);
+    memoryNumber=0;
+  } else {
+    out.textContent="Не совпало. Попробуй ещё раз!";
+  }
+}
+
+function startReaction() {
+  clearTimeout(reactionTimer);
+  reactionReady=false;
+  document.getElementById("reactionText").textContent=
+    "Жди зелёного сигнала...";
+  document.getElementById("reactionResult").textContent="";
+  reactionTimer=setTimeout(()=>{
+    reactionReady=true;
+    reactionStart=Date.now();
+    document.getElementById("reactionText").textContent=
+      "СИГНАЛ! НАЖИМАЙ!";
+  },1500+Math.random()*3500);
+}
+function hitReaction() {
+  const out=document.getElementById("reactionResult");
+  if(!reactionReady) {
+    out.textContent="Слишком рано! Начни заново.";
+    clearTimeout(reactionTimer);
+    reactionReady=false;
+    return;
+  }
+  const time=Date.now()-reactionStart;
+  reactionReady=false;
+  out.textContent="Твоя реакция: "+time+" мс! +5 очков!";
+  updateScore(5);
+}
+</script>
+</body>
+</html>
