@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дневник — MY GAME ZONE</title>
+<link rel="stylesheet" href="Style.css">
+<style>
+body {
+  background:#10101c;
+  color:#fff;
+  font-family:Arial,sans-serif;
+  padding:20px;
+}
+main {max-width:700px;margin:auto}
+a {color:#bda8ff;text-decoration:none}
+.card {
+  background:#201d34;
+  border:1px solid #554477;
+  border-radius:16px;
+  padding:20px;
+  margin:20px 0;
+}
+textarea {
+  box-sizing:border-box;
+  width:100%;
+  min-height:130px;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #77639e;
+  background:#141326;
+  color:white;
+  font-size:16px;
+}
+button {
+  background:#9474e8;
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:12px 18px;
+  margin-top:10px;
+  font-size:15px;
+}
+.entry {
+  background:#302747;
+  border-radius:10px;
+  padding:15px;
+  margin:12px 0;
+  overflow-wrap:anywhere;
+}
+.entry small {color:#c3b4df}
+.delete {background:#9c4c68}
+</style>
+</head>
+<body>
+<main>
+<a href="index.html">← На главную</a>
+<h1>📖 Дневник приключений</h1>
+<p>Записывай интересные моменты своего путешествия!</p>
+
+<section class="card">
+<h2>✍️ Новая запись</h2>
+<textarea id="note" maxlength="2000"
+placeholder="Что сегодня произошло в твоей игровой вселенной?"></textarea>
+<button onclick="addEntry()">Сохранить запись</button>
+<p id="message"></p>
+</section>
+
+<section class="card">
+<h2>📚 Мои воспоминания</h2>
+<div id="entries"></div>
+</section>
+</main>
+
+<script>
+const KEY = "mgzDiary";
+
+function getEntries() {
+  try {
+    return JSON.parse(localStorage.getItem(KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveEntries(entries) {
+  localStorage.setItem(KEY, JSON.stringify(entries));
+}
+
+function renderEntries() {
+  const entries = getEntries();
+  const box = document.getElementById("entries");
+  box.innerHTML = "";
+
+  if (!entries.length) {
+    box.textContent = "Пока записей нет. Создай своё первое воспоминание!";
+    return;
+  }
+
+  entries.forEach((entry, index) => {
+    const card = document.createElement("article");
+    card.className = "entry";
+
+    const date = document.createElement("small");
+    date.textContent = entry.date;
+
+    const content = document.createElement("p");
+    content.textContent = entry.text;
+
+    const del = document.createElement("button");
+    del.className = "delete";
+    del.textContent = "Удалить";
+    del.onclick = () => deleteEntry(index);
+
+    card.append(date, content, del);
+    box.appendChild(card);
+  });
+}
+
+function addEntry() {
+  const field = document.getElementById("note");
+  const text = field.value.trim();
+  const message = document.getElementById("message");
+
+  if (!text) {
+    message.textContent = "Сначала напиши заметку!";
+    return;
+  }
+
+  const entries = getEntries();
+  entries.unshift({
+    text,
+    date: new Date().toLocaleString("ru-RU")
+  });
+
+  saveEntries(entries);
+  field.value = "";
+  message.textContent = "Запись сохранена!";
+  renderEntries();
+}
+
+function deleteEntry(index) {
+  const entries = getEntries();
+  entries.splice(index, 1);
+  saveEntries(entries);
+  renderEntries();
+}
+
+renderEntries();
+</script>
+</body>
+</html>
