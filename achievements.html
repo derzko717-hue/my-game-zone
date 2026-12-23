@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Достижения — MY GAME ZONE</title>
+<link rel="stylesheet" href="Style.css">
+<style>
+body {
+  background:#10101c;
+  color:#fff;
+  font-family:Arial,sans-serif;
+  padding:20px;
+}
+main {max-width:700px;margin:auto}
+a {color:#bda8ff;text-decoration:none}
+.card {
+  background:#201d34;
+  border:1px solid #554477;
+  border-radius:16px;
+  padding:18px;
+  margin:15px 0;
+}
+.achievement {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+.emoji {font-size:35px}
+.locked {opacity:.45}
+.status {color:#c6aaff;font-size:14px}
+button {
+  background:#9474e8;
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:12px 18px;
+  margin-top:12px;
+}
+</style>
+</head>
+<body>
+<main>
+<a href="index.html">← На главную</a>
+
+<h1>🏆 Достижения</h1>
+<p>Выполняй задания и открывай награды!</p>
+
+<section class="card">
+<h2>⭐ Твоя статистика</h2>
+<p>Очки: <strong id="score">0</strong></p>
+<p>Записи в дневнике: <strong id="diaryCount">0</strong></p>
+<p>Открыто достижений: <strong id="unlocked">0</strong></p>
+</section>
+
+<div id="achievementList"></div>
+
+<button onclick="updateAchievements()">Обновить прогресс</button>
+</main>
+
+<script>
+const achievements = [
+  {
+    id:"start",
+    emoji:"🌟",
+    name:"Первый шаг",
+    description:"Получи первые 5 игровых очков.",
+    check:(score,diary)=>score>=5
+  },
+  {
+    id:"writer",
+    emoji:"📖",
+    name:"Летописец",
+    description:"Создай первую запись в дневнике.",
+    check:(score,diary)=>diary>=1
+  },
+  {
+    id:"gamer",
+    emoji:"🎮",
+    name:"Настоящий игрок",
+    description:"Набери 25 игровых очков.",
+    check:(score,diary)=>score>=25
+  },
+  {
+    id:"collector",
+    emoji:"💎",
+    name:"Коллекционер",
+    description:"Набери 50 игровых очков.",
+    check:(score,diary)=>score>=50
+  },
+  {
+    id:"legend",
+    emoji:"👑",
+    name:"Легенда вселенной",
+    description:"Набери 100 игровых очков.",
+    check:(score,diary)=>score>=100
+  }
+];
+
+function updateAchievements() {
+  const score = Number(localStorage.getItem("mgzScore") || 0);
+
+  let diary = [];
+  try {
+    diary = JSON.parse(localStorage.getItem("mgzDiary") || "[]");
+    if (!Array.isArray(diary)) diary = [];
+  } catch {
+    diary = [];
+  }
+
+  const count = diary.length;
+  const list = document.getElementById("achievementList");
+  let unlocked = 0;
+
+  document.getElementById("score").textContent = score;
+  document.getElementById("diaryCount").textContent = count;
+  list.innerHTML = "";
+
+  achievements.forEach(item => {
+    const done = item.check(score,count);
+    if (done) unlocked++;
+
+    const card = document.createElement("section");
+    card.className = "card achievement" + (done ? "" : " locked");
+
+    const emoji = document.createElement("div");
+    emoji.className = "emoji";
+    emoji.textContent = done ? item.emoji : "🔒";
+
+    const info = document.createElement("div");
+    const title = document.createElement("h3");
+    title.textContent = item.name;
+
+    const description = document.createElement("p");
+    description.textContent = item.description;
+
+    const status = document.createElement("div");
+    status.className = "status";
+    status.textContent = done ? "✓ Открыто!" : "Пока закрыто";
+
+    info.append(title,description,status);
+    card.append(emoji,info);
+    list.appendChild(card);
+  });
+
+  document.getElementById("unlocked").textContent =
+    unlocked + " / " + achievements.length;
+}
+
+updateAchievements();
+</script>
+</body>
+</html>
